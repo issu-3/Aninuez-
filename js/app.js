@@ -1272,7 +1272,7 @@
     const catName = getCategoryLabel(article.category);
     const articleUrl = DATA.SITE_URL + "article.html?id=" + encodeURIComponent(article.id);
     const imgSrc = getArticleImageSrc(article);
-    const absImageUrl = getAbsoluteImageUrl(imgSrc || ("images/" + encodeURIComponent(article.id) + ".jpg"));
+    const absImageUrl = getAbsoluteImageUrl(imgSrc || ("https://aninuez.vercel.app/images/" + encodeURIComponent(article.id) + ".jpg"));
 
     document.title = article.title + " | ANINUEZ";
     const metaDesc = document.querySelector('meta[name="description"]');

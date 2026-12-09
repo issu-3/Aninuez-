@@ -99,7 +99,7 @@
   const RAW_ARTICLES = [
     {
       id: "anime-attack-on-titan-watch-guide",
-      image: "images/anime-attack-on-titan-watch-guide.jpg",
+      image: "https://aninuez.vercel.app/images/anime-attack-on-titan-watch-guide.jpg",
       title: "Attack on Titan: Beginner's Guide & Chronological Watch Order",
       category: "anime",
       featured: true,
@@ -121,7 +121,7 @@
     },
     {
       id: "anime-jujutsu-kaisen-where-to-start",
-      image: "images/anime-jujutsu-kaisen-where-to-start.jpg",
+      image: "https://aninuez.vercel.app/images/anime-jujutsu-kaisen-where-to-start.jpg",
       title: "Jujutsu Kaisen Watch Guide: Series, Prequel Film, and Core World Concepts",
       category: "anime",
       excerpt:
@@ -142,7 +142,7 @@
     },
     {
       id: "anime-frieren-guide-tone-themes",
-      image: "images/anime-frieren-guide-tone-themes.jpg",
+      image: "https://aninuez.vercel.app/images/anime-frieren-guide-tone-themes.jpg",
       title: "Frieren: Beyond Journey's End — A Beginner's Guide to Its Quiet Fantasy World",
       category: "anime",
       excerpt:
@@ -163,7 +163,7 @@
     },
     {
       id: "anime-one-piece-beginner-entry-guide",
-      image: "images/anime-one-piece-beginner-entry-guide.jpg",
+      image: "https://aninuez.vercel.app/images/anime-one-piece-beginner-entry-guide.jpg",
       title: "How to Start One Piece: Anime, Manga, and Story Saga Structure Explained",
       category: "anime",
       excerpt:
@@ -184,7 +184,7 @@
     },
     {
       id: "anime-demographics-shonen-seinen-shojo",
-      image: "images/anime-demographics-shonen-seinen-shojo.jpg",
+      image: "https://aninuez.vercel.app/images/anime-demographics-shonen-seinen-shojo.jpg",
       title: "Shonen, Shojo, Seinen, and Josei Explained: Understanding Anime & Manga Demographics",
       category: "anime",
       excerpt:
@@ -205,7 +205,7 @@
     },
     {
       id: "manga-one-piece-worldbuilding-guide",
-      image: "images/manga-one-piece-worldbuilding-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manga-one-piece-worldbuilding-guide.jpg",
       title: "One Piece Worldbuilding Guide: Seas, Devil Fruits, and Major Global Factions",
       category: "manga",
       excerpt:
@@ -226,7 +226,7 @@
     },
     {
       id: "manga-berserk-reading-guide",
-      image: "images/manga-berserk-reading-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manga-berserk-reading-guide.jpg",
       title: "Understanding Berserk: Dark Fantasy Themes, Arcs, and Where to Begin",
       category: "manga",
       excerpt:
@@ -247,7 +247,7 @@
     },
     {
       id: "manga-monster-naoki-urasawa-guide",
-      image: "images/manga-monster-naoki-urasawa-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manga-monster-naoki-urasawa-guide.jpg",
       title: "Monster Reading & Watching Guide: Naoki Urasawa's Psychological Thriller",
       category: "manga",
       excerpt:
@@ -268,7 +268,7 @@
     },
     {
       id: "manga-chainsaw-man-part-one-guide",
-      image: "images/manga-chainsaw-man-part-one-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manga-chainsaw-man-part-one-guide.jpg",
       title: "Chainsaw Man Primer: Devils, Public Safety, and Part 1 vs. Part 2",
       category: "manga",
       excerpt:
@@ -289,7 +289,7 @@
     },
     {
       id: "manga-how-to-read-formats-volumes",
-      image: "images/manga-how-to-read-formats-volumes.jpg",
+      image: "https://aninuez.vercel.app/images/manga-how-to-read-formats-volumes.jpg",
       title: "Manga Format Guide: Magazine Serialization, Tankobon Volumes, and Omnibus Editions",
       category: "manga",
       excerpt:
@@ -310,7 +310,7 @@
     },
     {
       id: "manhwa-solo-leveling-beginner-guide",
-      image: "images/manhwa-solo-leveling-beginner-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manhwa-solo-leveling-beginner-guide.jpg",
       title: "Solo Leveling Complete Primer: Gates, Hunter Ranks, and Manhwa to Anime",
       category: "manhwa",
       excerpt:
@@ -331,7 +331,7 @@
     },
     {
       id: "manhwa-tower-of-god-world-guide",
-      image: "images/manhwa-tower-of-god-world-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manhwa-tower-of-god-world-guide.jpg",
       title: "Tower of God Beginner's Guide: Floors, Positions, and Climber Roles Explained",
       category: "manhwa",
       excerpt:
@@ -352,7 +352,7 @@
     },
     {
       id: "manhwa-omniscient-reader-guide",
-      image: "images/manhwa-omniscient-reader-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manhwa-omniscient-reader-guide.jpg",
       title: "Omniscient Reader's Viewpoint Guide: Scenarios, Constellations, and Meta-Storytelling",
       category: "manhwa",
       excerpt:
@@ -373,7 +373,7 @@
     },
     {
       id: "manhwa-vs-manga-format-differences",
-      image: "images/manhwa-vs-manga-format-differences.jpg",
+      image: "https://aninuez.vercel.app/images/manhwa-vs-manga-format-differences.jpg",
       title: "Manga vs. Manhwa vs. Manhua: Key Differences in Format, Direction, and Color",
       category: "manhwa",
       excerpt:
@@ -394,7 +394,7 @@
     },
     {
       id: "manhua-martial-peak-overview",
-      image: "images/manhua-martial-peak-overview.jpg",
+      image: "https://aninuez.vercel.app/images/manhua-martial-peak-overview.jpg",
       title: "Martial Peak Guide: Understanding Long-Form Cultivation Progression",
       category: "manhua",
       excerpt:
@@ -415,7 +415,7 @@
     },
     {
       id: "manhua-tales-of-demons-and-gods-guide",
-      image: "images/manhua-tales-of-demons-and-gods-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manhua-tales-of-demons-and-gods-guide.jpg",
       title: "Tales of Demons and Gods Primer: Reincarnation, Demon Spirits, and Glory City",
       category: "manhua",
       excerpt:
@@ -436,7 +436,7 @@
     },
     {
       id: "manhua-wuxia-xianxia-xuanhuan-explainer",
-      image: "images/manhua-wuxia-xianxia-xuanhuan-explainer.jpg",
+      image: "https://aninuez.vercel.app/images/manhua-wuxia-xianxia-xuanhuan-explainer.jpg",
       title: "Wuxia, Xianxia, and Xuanhuan Explained: A Reader's Guide to Chinese Fantasy Genres",
       category: "manhua",
       excerpt:
@@ -457,7 +457,7 @@
     },
     {
       id: "manhua-soul-land-franchise-guide",
-      image: "images/manhua-soul-land-franchise-guide.jpg",
+      image: "https://aninuez.vercel.app/images/manhua-soul-land-franchise-guide.jpg",
       title: "Soul Land (Douluo Dalu) Beginner's Guide: Martial Souls and Spirit Rings Explained",
       category: "manhua",
       excerpt:
@@ -478,7 +478,7 @@
     },
     {
       id: "donghua-link-click-watch-guide",
-      image: "images/donghua-link-click-watch-guide.jpg",
+      image: "https://aninuez.vercel.app/images/donghua-link-click-watch-guide.jpg",
       title: "Link Click (Shiguang Dailiren) Watch Guide: Time-Photo Mysteries and Where to Start",
       category: "donghua",
       excerpt:
@@ -499,7 +499,7 @@
     },
     {
       id: "donghua-heaven-officials-blessing-guide",
-      image: "images/donghua-heaven-officials-blessing-guide.jpg",
+      image: "https://aninuez.vercel.app/images/donghua-heaven-officials-blessing-guide.jpg",
       title: "Heaven Official's Blessing (Tian Guan Ci Fu) Guide: Realms and Adaptation Order",
       category: "donghua",
       excerpt:
@@ -520,7 +520,7 @@
     },
     {
       id: "donghua-modaozushi-adaptation-guide",
-      image: "images/donghua-modaozushi-adaptation-guide.jpg",
+      image: "https://aninuez.vercel.app/images/donghua-modaozushi-adaptation-guide.jpg",
       title: "Grandmaster of Demonic Cultivation (Mo Dao Zu Shi): Donghua, Manhua, and Novel Guide",
       category: "donghua",
       excerpt:
@@ -541,7 +541,7 @@
     },
     {
       id: "donghua-2d-vs-3d-animation-guide",
-      image: "images/donghua-2d-vs-3d-animation-guide.jpg",
+      image: "https://aninuez.vercel.app/images/donghua-2d-vs-3d-animation-guide.jpg",
       title: "Introduction to Donghua: Exploring 2D and 3D Chinese Animation Styles",
       category: "donghua",
       excerpt:
@@ -562,7 +562,7 @@
     },
     {
       id: "webnovel-lord-of-the-mysteries-guide",
-      image: "images/webnovel-lord-of-the-mysteries-guide.jpg",
+      image: "https://aninuez.vercel.app/images/webnovel-lord-of-the-mysteries-guide.jpg",
       title: "Lord of the Mysteries Beginner's Guide: Victorian Occultism and Sequence Pathways",
       category: "webnovel",
       excerpt:
@@ -583,7 +583,7 @@
     },
     {
       id: "webnovel-beginning-after-the-end-guide",
-      image: "images/webnovel-beginning-after-the-end-guide.jpg",
+      image: "https://aninuez.vercel.app/images/webnovel-beginning-after-the-end-guide.jpg",
       title: "The Beginning After The End Guide: Novel Origins, Webcomic, and Starting Tips",
       category: "webnovel",
       excerpt:
@@ -604,7 +604,7 @@
     },
     {
       id: "webnovel-omniscient-reader-novel-vs-webtoon",
-      image: "images/webnovel-omniscient-reader-novel-vs-webtoon.jpg",
+      image: "https://aninuez.vercel.app/images/webnovel-omniscient-reader-novel-vs-webtoon.jpg",
       title: "Reading Omniscient Reader: Completed Webnovel vs. Ongoing Webtoon Adaptation",
       category: "webnovel",
       excerpt:
@@ -625,7 +625,7 @@
     },
     {
       id: "webnovel-from-web-serial-to-anime",
-      image: "images/webnovel-from-web-serial-to-anime.jpg",
+      image: "https://aninuez.vercel.app/images/webnovel-from-web-serial-to-anime.jpg",
       title: "From Web Serial to Light Novel and Anime: How the Webnovel Pipeline Works",
       category: "webnovel",
       excerpt:
@@ -646,7 +646,7 @@
     },
     {
       id: "anime-fullmetal-alchemist-brotherhood-guide",
-      image: "images/anime-fullmetal-alchemist-brotherhood-guide.jpg",
+      image: "https://aninuez.vercel.app/images/anime-fullmetal-alchemist-brotherhood-guide.jpg",
       title: "Fullmetal Alchemist: Brotherhood — Why It Remains a Top Starter Anime",
       category: "anime",
       excerpt:
@@ -667,7 +667,7 @@
     },
     {
       id: "manhwa-like-solo-leveling-to-read-next",
-      image: "images/manhwa-like-solo-leveling-to-read-next.jpg",
+      image: "https://aninuez.vercel.app/images/manhwa-like-solo-leveling-to-read-next.jpg",
       title: "6 Manhwa Like Solo Leveling to Read Next",
       category: "manhwa",
       excerpt:
@@ -691,7 +691,7 @@
     },
     {
       id: "anime-weekend-binge-short-anime",
-      image: "images/anime-weekend-binge-short-anime.jpg",
+      image: "https://aninuez.vercel.app/images/anime-weekend-binge-short-anime.jpg",
       title: "Weekend Binge: 5 Short Anime You Can Finish in Two Days",
       category: "anime",
       excerpt:
@@ -714,7 +714,7 @@
     },
     {
       id: "manga-if-you-liked-attack-on-titan",
-      image: "images/manga-if-you-liked-attack-on-titan.jpg",
+      image: "https://aninuez.vercel.app/images/manga-if-you-liked-attack-on-titan.jpg",
       title: "If You Liked Attack on Titan, Read These Next",
       category: "manga",
       excerpt:
