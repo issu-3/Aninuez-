@@ -1,12 +1,12 @@
 /**
  * ANINUEZ — Editorial Guides Dataset & Sample Schedule
- * Zero external dependencies. All timestamps compute relative to load time
- * so relative formatting stays fresh in static hosting.
+ * Zero external dependencies. Built-in guides carry their real fixed
+ * publish date (9 Dec 2026); timestamps do not refresh on load.
  */
 (function (global) {
   "use strict";
 
-  const BASE_TIME = Date.now();
+  const BASE_TIME = Date.parse("2026-12-09T05:00:00Z"); // fixed publish date of built-in guides
 
   function hoursAgoISO(hours) {
     return new Date(BASE_TIME - hours * 3600 * 1000).toISOString();

@@ -277,7 +277,7 @@
 
   function renderCoverImageTag(src, altText, isHero) {
     if (!src) return "";
-    const lazyAttr = isHero ? "" : ' loading="lazy"';
+    const lazyAttr = isHero ? ' fetchpriority="high"' : ' loading="lazy"';
     return (
       '<img class="visual-cover-img" src="' +
       escapeHtml(src) +
@@ -285,7 +285,7 @@
       escapeHtml(altText) +
       '"' +
       lazyAttr +
-      ' onerror="this.style.display=\'none\'">'
+      ' decoding="async" onerror="this.style.display=\'none\'">'
     );
   }
 
@@ -1055,6 +1055,22 @@
       document.title = "Browse All Guides | ANINUEZ";
     }
 
+    // Per-category canonical + meta so each ?cat= URL is a distinct indexable page
+    const catCanonical = document.querySelector('link[rel="canonical"]');
+    const catMetaDesc = document.querySelector('meta[name="description"]');
+    if (DATA.CATEGORIES[validCat]) {
+      const catUrl = DATA.SITE_URL + "category.html?cat=" + encodeURIComponent(validCat);
+      if (catCanonical) catCanonical.setAttribute("href", catUrl);
+      if (catMetaDesc) catMetaDesc.setAttribute("content", DATA.CATEGORIES[validCat].description);
+      setMetaTag("property", "og:title", DATA.CATEGORIES[validCat].name + " Guides | ANINUEZ");
+      setMetaTag("property", "og:description", DATA.CATEGORIES[validCat].description);
+      setMetaTag("property", "og:url", catUrl);
+    } else {
+      // all/bookmarks views duplicate homepage or are personal: keep out of index
+      setMetaTag("name", "robots", "noindex,follow");
+      if (catCanonical) catCanonical.setAttribute("href", DATA.SITE_URL);
+    }
+
     document.querySelectorAll("[data-cat-filter]").forEach(function (chip) {
       chip.addEventListener("click", function () {
         state.activeFilter = chip.getAttribute("data-cat-filter");
@@ -1260,6 +1276,7 @@
         return;
       }
       document.title = "Story Not Found | ANINUEZ";
+      setMetaTag("name", "robots", "noindex,follow");
       shell.innerHTML =
         '<div class="empty-state">' +
         "  <h1>Story not found</h1>" +
