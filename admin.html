@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A0A0F">
+  <title>Admin Desk | ANINUEZ</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-page-body" data-page="admin">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <a class="brand-logo" href="index.html" aria-label="Back to ANINUEZ home">
+          <img class="brand-mark-img" src="images/logo-mark.png" alt="" aria-hidden="true">
+          <span class="brand-text">
+            <span class="brand-title">ANINUEZ</span>
+            <span class="brand-sub">Admin</span>
+          </span>
+        </a>
+        <span id="admin-header-badge" class="admin-header-badge">Local Admin</span>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn-secondary" href="index.html" style="padding:7px 14px; font-size:0.84rem;">Public Site</a>
+        <button type="button" id="admin-toggle-pw-btn" class="icon-btn" hidden>Change Password</button>
+        <button type="button" id="admin-logout-btn" class="icon-btn" hidden>Logout</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" data-theme-icon aria-hidden="true"></svg>
+          <span data-theme-label>Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <div id="admin-storage-notice" class="admin-notice" role="note">
+      <span><strong>Device-Only Storage:</strong> Not signed in to Supabase. Changes save to localStorage on this device only. Sign in to Supabase to publish directly to the cloud database.</span>
+    </div>
+
+    <!-- Authentication Gate -->
+    <div id="admin-auth-view" class="admin-auth-grid">
+      <section class="admin-auth-card" aria-labelledby="auth-heading">
+        <h1 id="auth-heading" style="font-size:1.55rem;">Admin Access</h1>
+        <p id="auth-subtitle" style="font-size:0.92rem;">Set a local password to unlock the ANINUEZ article manager on this device.</p>
+
+        <form id="admin-setup-form" class="form-grid" hidden novalidate>
+          <div class="field-group">
+            <label for="setup-password">Create Admin Password</label>
+            <input id="setup-password" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+          </div>
+          <div class="field-group">
+            <label for="setup-password-confirm">Confirm Password</label>
+            <input id="setup-password-confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Re-enter password" required>
+          </div>
+          <button type="submit" class="btn-primary">Set Password &amp; Enter</button>
+          <p id="setup-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+
+        <form id="admin-login-form" class="form-grid" hidden novalidate>
+          <div class="field-group">
+            <label for="login-password">Admin Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your admin password" required>
+          </div>
+          <button type="submit" class="btn-primary">Unlock Admin Desk</button>
+          <p id="login-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-auth-card" aria-labelledby="gate-sb-heading">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <h2 id="gate-sb-heading" style="font-size:1.35rem;">Supabase Cloud Login</h2>
+          <span id="gate-sb-pill" class="admin-sync-pill">Local Mode</span>
+        </div>
+        <p id="gate-sb-subtitle" style="font-size:0.9rem;">Sign in with your Supabase admin email &amp; password to publish directly to the ANINUEZ database once unlocked.</p>
+
+        <form id="gate-sb-login-form" class="form-grid" novalidate>
+          <div class="field-group">
+            <label for="gate-sb-email">Admin Email</label>
+            <input id="gate-sb-email" type="email" autocomplete="email" placeholder="admin@aninuez.com" required>
+          </div>
+          <div class="field-group">
+            <label for="gate-sb-password">Supabase Password</label>
+            <input id="gate-sb-password" type="password" autocomplete="current-password" placeholder="Enter Supabase password" required>
+          </div>
+          <button type="submit" class="btn-primary">Sign In to Supabase</button>
+          <p id="gate-sb-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+
+        <div id="gate-sb-signedin" class="form-grid" hidden>
+          <p style="font-size:0.92rem;">Signed in to Supabase as <strong id="gate-sb-user-email"></strong>.</p>
+          <button type="button" id="gate-sb-logout-btn" class="btn-secondary">Sign Out Supabase</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Authenticated Workspace -->
+    <div id="admin-workspace-view" hidden>
+      <!-- Change Password Panel -->
+      <section id="change-password-section" class="admin-section" hidden aria-labelledby="change-pw-heading">
+        <div class="section-header">
+          <h2 id="change-pw-heading" class="section-title" style="font-size:1.25rem;">Change Admin Password</h2>
+          <button type="button" id="close-change-pw-btn" class="btn-secondary" style="padding:6px 14px; font-size:0.82rem;">Close</button>
+        </div>
+        <form id="change-password-form" class="form-grid" novalidate>
+          <div class="admin-form-two-col">
+            <div class="field-group">
+              <label for="current-password">Current Password</label>
+              <input id="current-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field-group">
+              <label for="new-password">New Password (min 6 chars)</label>
+              <input id="new-password" type="password" minlength="6" autocomplete="new-password" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="confirm-new-password">Confirm New Password</label>
+            <input id="confirm-new-password" type="password" minlength="6" autocomplete="new-password" required>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" class="btn-primary">Update Password</button>
+            <p id="change-pw-feedback" class="form-feedback" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Supabase Cloud Sync Section -->
+      <section id="supabase-workspace-section" class="admin-section" aria-labelledby="supabase-ws-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="supabase-ws-heading" class="section-title" style="font-size:1.25rem;">Supabase Cloud Sync</h2>
+            <p id="supabase-ws-note" class="mono-time" style="margin-top:4px;">Not signed in — custom articles save to localStorage on this device only.</p>
+          </div>
+          <span id="supabase-sync-pill" class="admin-sync-pill">Local Mode</span>
+        </div>
+
+        <form id="supabase-login-form" class="form-grid" novalidate>
+          <div class="admin-form-two-col">
+            <div class="field-group">
+              <label for="supabase-email">Supabase Admin Email</label>
+              <input id="supabase-email" type="email" autocomplete="email" placeholder="admin@aninuez.com" required>
+            </div>
+            <div class="field-group">
+              <label for="supabase-password">Supabase Password</label>
+              <input id="supabase-password" type="password" autocomplete="current-password" placeholder="Enter Supabase password" required>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" id="supabase-login-btn" class="btn-primary">Sign In to Supabase</button>
+            <p id="supabase-login-feedback" class="form-feedback" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div id="supabase-signedin-bar" class="admin-tools-bar" hidden>
+          <div>
+            <p style="font-size:0.94rem;">Signed in as <strong id="supabase-user-email"></strong></p>
+            <p id="supabase-sync-status" class="mono-time" style="margin-top:4px;">Ready to publish to public.articles (status: published).</p>
+          </div>
+          <div class="admin-tools-actions">
+            <button type="button" id="supabase-refresh-btn" class="btn-secondary">Refresh DB Articles</button>
+            <button type="button" id="supabase-logout-btn" class="btn-danger">Sign Out Supabase</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Stats -->
+      <section class="admin-section" aria-labelledby="dashboard-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="dashboard-heading" class="section-title">Editorial Dashboard</h1>
+            <span id="dashboard-snapshot-label" class="mono-time">Local Browser Snapshot</span>
+          </div>
+          <div class="admin-quick-actions" aria-label="Quick editorial actions">
+            <button type="button" id="quick-new-article-btn" class="btn-primary">+ New Article</button>
+            <a class="btn-secondary" href="index.html" target="_blank" rel="noopener noreferrer">View Site</a>
+            <button type="button" id="dashboard-refresh-db-btn" class="btn-secondary">Refresh DB</button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <span id="stat-total-articles" class="admin-stat-value">0</span>
+            <span class="admin-stat-label">Total Articles</span>
+          </div>
+          <div class="admin-stat-card">
+            <span id="stat-sb-articles" class="admin-stat-value">0</span>
+            <span class="admin-stat-label">Supabase DB Articles</span>
+          </div>
+          <div class="admin-stat-card">
+            <span id="stat-sb-status" class="admin-stat-value is-status-text">Checking...</span>
+            <span id="stat-sb-sub" class="admin-stat-sub">Connecting to Supabase</span>
+            <span class="admin-stat-label">Supabase Connection</span>
+          </div>
+          <div class="admin-stat-card">
+            <span id="stat-custom-articles" class="admin-stat-value">0</span>
+            <span class="admin-stat-label">Local Custom Articles</span>
+          </div>
+          <div class="admin-stat-card">
+            <span id="stat-bookmarks" class="admin-stat-value">0</span>
+            <span class="admin-stat-label">Saved Bookmarks</span>
+          </div>
+          <div class="admin-stat-card">
+            <span id="stat-newsletter" class="admin-stat-value">0</span>
+            <span class="admin-stat-label">Local Newsletter Signups</span>
+          </div>
+        </div>
+
+        <div class="admin-status-stats-grid" aria-label="Publish status breakdown">
+          <div class="admin-stat-card is-compact">
+            <span id="stat-published-articles" class="admin-stat-value is-published-text">0</span>
+            <span class="admin-stat-label">Published</span>
+          </div>
+          <div class="admin-stat-card is-compact">
+            <span id="stat-draft-articles" class="admin-stat-value is-draft-text">0</span>
+            <span class="admin-stat-label">Drafts</span>
+          </div>
+          <div class="admin-stat-card is-compact">
+            <span id="stat-scheduled-articles" class="admin-stat-value is-scheduled-text">0</span>
+            <span class="admin-stat-label">Scheduled</span>
+          </div>
+          <div class="admin-stat-card is-compact">
+            <span id="stat-featured-articles" class="admin-stat-value is-featured-text">0</span>
+            <span class="admin-stat-label">Featured</span>
+          </div>
+        </div>
+
+        <div id="admin-cat-counts" class="admin-cat-grid" aria-label="Article counts per category"></div>
+
+        <div class="admin-dashboard-split">
+          <div class="admin-subpanel">
+            <div class="admin-subpanel-head">
+              <h2 class="admin-subpanel-title">Recent 5 Articles</h2>
+              <span class="mono-time">Click to edit</span>
+            </div>
+            <div id="dashboard-recent-articles" class="admin-recent-list"></div>
+          </div>
+          <div class="admin-subpanel">
+            <div class="admin-subpanel-head">
+              <h2 class="admin-subpanel-title">Activity Log</h2>
+              <button type="button" id="clear-activity-log-btn" class="btn-secondary" style="padding:4px 10px; font-size:0.75rem;">Clear</button>
+            </div>
+            <div id="dashboard-activity-log" class="admin-activity-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export / Import / Reset -->
+      <section class="admin-section" aria-labelledby="portability-heading">
+        <div class="admin-tools-bar">
+          <div>
+            <h2 id="portability-heading" class="section-title" style="font-size:1.2rem;">JSON &amp; CSV Portability</h2>
+            <p class="mono-time" style="margin-top:4px;">Export custom articles to JSON, export all articles as CSV, import a JSON backup, or reset local custom entries.</p>
+          </div>
+          <div class="admin-tools-actions">
+            <button type="button" id="export-json-btn" class="btn-primary">Export JSON</button>
+            <button type="button" id="export-csv-btn" class="btn-secondary">Export CSV</button>
+            <button type="button" id="import-json-btn" class="btn-secondary">Import JSON</button>
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+            <button type="button" id="reset-custom-btn" class="btn-danger">Reset Custom Articles</button>
+          </div>
+        </div>
+        <p id="portability-feedback" class="form-feedback" style="margin-top:10px;" aria-live="polite"></p>
+      </section>
+
+      <!-- Add / Edit Article Form + Live Preview -->
+      <section id="editor-section" class="admin-section" aria-labelledby="editor-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="editor-heading" class="section-title">Add New Article</h2>
+            <span id="autosave-status" class="mono-time">Autosave ready • Ctrl/Cmd+S to save</span>
+          </div>
+          <span id="editor-mode-pill" class="mono-time">Creates a custom local guide</span>
+        </div>
+
+        <div id="draft-restore-notice" class="admin-draft-notice" role="status" hidden>
+          <span id="draft-restore-text">Restored unsaved editor draft from localStorage.</span>
+          <button type="button" id="discard-draft-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;">Discard Draft</button>
+        </div>
+
+        <div class="admin-editor-layout">
+          <form id="admin-article-form" class="form-grid" novalidate>
+            <input type="hidden" id="editing-article-id" value="">
+
+            <div class="admin-form-two-col">
+              <div class="field-group">
+                <div class="admin-field-head">
+                  <label for="article-title">Title *</label>
+                  <span id="title-char-counter" class="admin-counter">0 / 60 chars</span>
+                </div>
+                <input id="article-title" type="text" placeholder="e.g., Solo Leveling Arise: Guide for New Readers" required>
+              </div>
+              <div class="field-group">
+                <label for="article-category">Category *</label>
+                <select id="article-category" required>
+                  <option value="anime">Anime</option>
+                  <option value="manga">Manga</option>
+                  <option value="manhwa">Manhwa</option>
+                  <option value="manhua">Manhua</option>
+                  <option value="donghua">Donghua</option>
+                  <option value="webnovel">Webnovel</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-form-two-col">
+              <div class="field-group">
+                <label for="article-publish-status">Publish Status *</label>
+                <select id="article-publish-status" required>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                  <option value="scheduled">Scheduled</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="article-date">Article Date</label>
+                <input id="article-date" type="date">
+              </div>
+            </div>
+
+            <div class="admin-form-two-col">
+              <div class="field-group">
+                <label for="article-status">Series Status *</label>
+                <select id="article-status" required>
+                  <option value="ongoing">Ongoing</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="article-visual-label">Visual Label</label>
+                <input id="article-visual-label" type="text" placeholder="e.g., WATCH ORDER GUIDE" value="EDITORIAL GUIDE">
+              </div>
+            </div>
+
+            <div class="admin-form-two-col">
+              <div class="field-group">
+                <label for="article-author">Author / Desk</label>
+                <input id="article-author" type="text" placeholder="ANINUEZ Editorial">
+              </div>
+              <div class="field-group">
+                <label for="article-tags">Tags (comma-separated)</label>
+                <input id="article-tags" type="text" placeholder="Beginner Guide, Action, Watch Order">
+              </div>
+            </div>
+
+            <div class="admin-form-two-col admin-options-row">
+              <label class="admin-checkbox-card" for="article-featured">
+                <input id="article-featured" type="checkbox">
+                <span>
+                  <strong>Featured Article</strong>
+                  <span class="mono-time" style="display:block;">Highlights as Hero / Featured story</span>
+                </span>
+              </label>
+              <div class="field-group">
+                <label for="article-popularity">Trending / Popularity Score</label>
+                <input id="article-popularity" type="number" min="0" max="10000" step="1" value="850" placeholder="850">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="admin-field-head">
+                <label for="article-excerpt">Excerpt *</label>
+                <span id="excerpt-char-counter" class="admin-counter">0 / 160 chars</span>
+              </div>
+              <textarea id="article-excerpt" style="min-height:80px;" placeholder="Concise summary shown on cards and search results..." required></textarea>
+            </div>
+
+            <div class="field-group">
+              <div class="admin-field-head">
+                <label for="article-body">Body Paragraphs * (separate paragraphs with a newline)</label>
+                <span id="body-word-counter" class="admin-counter">0 words • 1 min read</span>
+              </div>
+              <textarea id="article-body" style="min-height:170px;" placeholder="Paragraph 1...&#10;&#10;Paragraph 2..." required></textarea>
+            </div>
+
+            <div class="admin-form-two-col">
+              <div class="field-group">
+                <label for="article-image-url">Image URL (or relative path like images/...)</label>
+                <input id="article-image-url" type="text" placeholder="https://... or images/example.jpg">
+              </div>
+              <div class="field-group">
+                <label for="article-image-file">Or Upload Image File (converted to Data URL)</label>
+                <input id="article-image-file" type="file" accept="image/*">
+                <p id="image-size-warning" class="admin-warning" hidden></p>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="mono-time">Cover Image Preview:</span>
+                <button type="button" id="clear-image-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;" hidden>Clear Image</button>
+              </div>
+              <div id="image-preview-box" class="admin-image-preview">
+                <span class="mono-time">No image selected (gradient fallback will be used)</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="submit" id="article-submit-btn" class="btn-primary">Save Article</button>
+              <button type="button" id="article-cancel-edit-btn" class="btn-secondary" hidden>Cancel Edit</button>
+              <p id="article-form-feedback" class="form-feedback" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <aside class="admin-editor-sidebar" aria-label="Live article and SEO preview">
+            <div class="admin-preview-panel">
+              <div class="admin-subpanel-head">
+                <h3 class="admin-subpanel-title">Live Card Preview</h3>
+                <span id="preview-status-pill" class="admin-badge is-published">Published</span>
+              </div>
+              <div id="live-preview-card"></div>
+            </div>
+
+            <div class="admin-preview-panel">
+              <div class="admin-subpanel-head">
+                <h3 class="admin-subpanel-title">SEO Search Preview</h3>
+                <span id="seo-health-pill" class="mono-time">Ready</span>
+              </div>
+              <div id="seo-preview-box" class="admin-seo-box"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Media Library -->
+      <section id="media-library-section" class="admin-section" aria-labelledby="media-library-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="media-library-heading" class="section-title">Media Library</h2>
+            <p class="mono-time" style="margin-top:4px;">Click any existing site cover image below to set it as the article's cover image.</p>
+          </div>
+          <div class="admin-media-toolbar">
+            <input id="media-library-search" type="search" placeholder="Filter media by title or category..." aria-label="Filter media library">
+            <span id="media-library-count" class="mono-time">0 images</span>
+          </div>
+        </div>
+        <div id="media-library-grid" class="admin-media-grid"></div>
+      </section>
+
+      <!-- Article Manager -->
+      <section class="admin-section" aria-labelledby="manager-heading">
+        <div class="section-header">
+          <h2 id="manager-heading" class="section-title">Article Manager</h2>
+          <span id="admin-list-count" class="mono-time">0 articles</span>
+        </div>
+
+        <div class="admin-manager-controls">
+          <input id="admin-search-input" type="search" placeholder="Search by title, ID, tag, or author..." aria-label="Search articles">
+          <select id="admin-filter-category" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="anime">Anime</option>
+            <option value="manga">Manga</option>
+            <option value="manhwa">Manhwa</option>
+            <option value="manhua">Manhua</option>
+            <option value="donghua">Donghua</option>
+            <option value="webnovel">Webnovel</option>
+          </select>
+          <select id="admin-filter-status" aria-label="Filter by publish status">
+            <option value="all">All Publish Statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="featured">Featured</option>
+          </select>
+          <select id="admin-filter-origin" aria-label="Filter by source">
+            <option value="all">All Sources</option>
+            <option value="supabase">Supabase DB Only</option>
+            <option value="custom">Local Custom Only</option>
+            <option value="builtin">Built-in Only</option>
+          </select>
+          <select id="admin-sort-by" aria-label="Sort articles">
+            <option value="newest">Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
+            <option value="title-asc">Sort: Title (A–Z)</option>
+            <option value="popularity">Sort: Popularity</option>
+          </select>
+        </div>
+
+        <div id="admin-article-list" class="admin-article-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

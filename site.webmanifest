@@ -1,0 +1,16 @@
+{
+  "name": "ANINUEZ",
+  "short_name": "ANINUEZ",
+  "description": "Breaking news, release schedules, and deep editorial coverage across Anime, Manga, Manhwa, Manhua, Donghua, and Webnovels.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#E50914",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
