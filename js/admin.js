@@ -1297,7 +1297,7 @@
 
       seoBox.innerHTML =
         '<div class="admin-seo-url">' +
-        escapeHtml(siteBase + "/article.html?id=" + slug) +
+        escapeHtml(siteBase + "/guides/" + slug + "/") +
         "</div>" +
         '<div class="admin-seo-title">' +
         escapeHtml(seoTitle) +

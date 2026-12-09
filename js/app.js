@@ -15,6 +15,16 @@
   };
 
   const PAGE_SIZE = 6;
+  function isPrerendered(id) {
+    return Array.isArray(DATA.PRERENDERED_IDS) && DATA.PRERENDERED_IDS.indexOf(id) !== -1;
+  }
+  function guideUrl(id) {
+    return isPrerendered(id) ? "guides/" + encodeURIComponent(id) + "/" : "article.html?id=" + encodeURIComponent(id);
+  }
+  function categoryUrl(slug) {
+    return DATA.CATEGORIES[slug] ? "category/" + encodeURIComponent(slug) + "/" : "category.html?cat=" + encodeURIComponent(slug);
+  }
+
   const DATA = global.ISSU_DATA || {
     SITE_URL: "https://aninuez.vercel.app/",
     CATEGORIES: {},
@@ -424,7 +434,7 @@
 
     listEl.innerHTML = items
       .map(function (article) {
-        const url = "article.html?id=" + encodeURIComponent(article.id);
+        const url = guideUrl(article.id);
         const imgHtml = renderCoverImageTag(getArticleImageSrc(article), article.title, false);
         return (
           '<div class="bookmark-row">' +
@@ -572,7 +582,7 @@
   function renderArticleCard(article) {
     const saved = isBookmarked(article.id);
     const catName = getCategoryLabel(article.category);
-    const url = "article.html?id=" + encodeURIComponent(article.id);
+    const url = guideUrl(article.id);
     const imgHtml = renderCoverImageTag(getArticleImageSrc(article), article.title, false);
 
     return (
@@ -612,7 +622,7 @@
     if (!track || !DATA.BREAKING_ITEMS.length) return;
     const html = DATA.BREAKING_ITEMS.map(function (item) {
       return (
-        '<a class="ticker-item" href="article.html?id=' + encodeURIComponent(item.id) + '">' +
+        '<a class="ticker-item" href="' + guideUrl(item.id) + '">' +
         '  <span class="ticker-cat">' + escapeHtml(item.label) + "</span>" +
         "  <span>" + escapeHtml(item.text) + "</span>" +
         "</a>"
@@ -768,7 +778,7 @@
       }) || DATA.ARTICLES[0];
     if (!hero) return;
 
-    const url = "article.html?id=" + encodeURIComponent(hero.id);
+    const url = guideUrl(hero.id);
     const catName = getCategoryLabel(hero.category);
     const imgHtml = renderCoverImageTag(getArticleImageSrc(hero), hero.title, true);
 
@@ -810,8 +820,8 @@
         return a.category === slug;
       }).length;
       return (
-        '<a class="format-rail-chip" href="category.html?cat=' +
-        encodeURIComponent(slug) +
+        '<a class="format-rail-chip" href="' +
+        categoryUrl(slug) +
         '" data-cat="' +
         escapeHtml(slug) +
         '">' +
@@ -869,7 +879,7 @@
   }
 
   function renderTrendingItem(item, idx) {
-    const href = item.href || "article.html?id=" + encodeURIComponent(item.id);
+    const href = item.href || guideUrl(item.id);
     const metaText = item.meta || item.popularity + " pts";
     const catGradient =
       item.gradient ||
@@ -1032,6 +1042,10 @@
 
   function initCategoryPage() {
     const catParam = getQueryParam("cat").toLowerCase();
+    if (DATA.CATEGORIES[catParam]) {
+      global.location.replace(categoryUrl(catParam));
+      return;
+    }
     const validCat = DATA.CATEGORIES[catParam] ? catParam : catParam === "bookmarks" ? "bookmarks" : "all";
     state.categorySlug = validCat;
     if (validCat === "bookmarks") {
@@ -1059,7 +1073,7 @@
     const catCanonical = document.querySelector('link[rel="canonical"]');
     const catMetaDesc = document.querySelector('meta[name="description"]');
     if (DATA.CATEGORIES[validCat]) {
-      const catUrl = DATA.SITE_URL + "category.html?cat=" + encodeURIComponent(validCat);
+      const catUrl = DATA.SITE_URL + "category/" + encodeURIComponent(validCat) + "/";
       if (catCanonical) catCanonical.setAttribute("href", catUrl);
       if (catMetaDesc) catMetaDesc.setAttribute("content", DATA.CATEGORIES[validCat].description);
       setMetaTag("property", "og:title", DATA.CATEGORIES[validCat].name + " Guides | ANINUEZ");
@@ -1170,9 +1184,9 @@
     const existingBreadcrumb = document.getElementById("breadcrumb-jsonld");
     if (existingBreadcrumb) existingBreadcrumb.remove();
 
-    const articleUrl = DATA.SITE_URL + "article.html?id=" + encodeURIComponent(article.id);
+    const articleUrl = DATA.SITE_URL + guideUrl(article.id);
     const catName = getCategoryLabel(article.category);
-    const catUrl = DATA.SITE_URL + "category.html?cat=" + encodeURIComponent(article.category);
+    const catUrl = DATA.SITE_URL + "category/" + encodeURIComponent(article.category) + "/";
 
     const script = document.createElement("script");
     script.id = "article-jsonld";
@@ -1258,6 +1272,10 @@
 
   function initArticlePage() {
     const id = getQueryParam("id");
+    if (id && isPrerendered(id)) {
+      global.location.replace(guideUrl(id));
+      return;
+    }
     const article =
       DATA.ARTICLES.find(function (a) {
         return a.id === id;
@@ -1287,7 +1305,7 @@
     }
 
     const catName = getCategoryLabel(article.category);
-    const articleUrl = DATA.SITE_URL + "article.html?id=" + encodeURIComponent(article.id);
+    const articleUrl = DATA.SITE_URL + guideUrl(article.id);
     const imgSrc = getArticleImageSrc(article);
     const absImageUrl = getAbsoluteImageUrl(imgSrc || ("https://aninuez.vercel.app/images/" + encodeURIComponent(article.id) + ".jpg"));
 
@@ -1311,38 +1329,66 @@
     const heroImgHtml = renderCoverImageTag(imgSrc, article.title, true);
     const paragraphsHtml = article.body
       .map(function (para, idx) {
-        return '<p class="' + (idx === 0 ? "article-lead" : "") + '">' + escapeHtml(para) + "</p>";
+        if (para.indexOf("## ") === 0) return "<h2>" + escapeHtml(para.slice(3)) + "</h2>";
+        var richPara = escapeHtml(para).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, function (m, id, text) {
+          return '<a href="' + guideUrl(id) + '">' + text + "</a>";
+        });
+        return '<p class="' + (idx === 0 ? "article-lead" : "") + '">' + richPara + "</p>";
       })
       .join("");
 
+    // Tag pills are non-clickable labels until genuine tag pages exist.
     const tagsHtml = (article.tags || [])
       .map(function (tag) {
-        return '<a class="tag-pill" href="search.html?q=' + encodeURIComponent(tag) + '">' + escapeHtml(tag) + "</a>";
+        return '<span class="tag-pill">' + escapeHtml(tag) + "</span>";
       })
       .join("");
 
+    // Related ranking: same series tag, then shared intent/topic tags,
+    // then same category, then original order (stable fallback).
+    const INTENT_TAGS = ["Beginner Guide", "Watch Order", "Reading Guide", "Comparison", "Recommendations", "Explainer", "Worldbuilding"];
+    const TOPIC_TAGS = ["Action", "Dark Fantasy", "Fantasy", "Mystery", "Thriller", "Progression Fantasy", "Cultivation", "Xianxia", "Xuanhuan", "Wuxia", "Reincarnation", "Supernatural", "Adventure", "Shonen", "Seinen", "Shojo", "Josei", "Completed", "Ongoing", "2D Animation", "3D Animation", "Light Novel", "Web Novel"];
+    const isSeriesTag = function (t) {
+      return INTENT_TAGS.indexOf(t) === -1 && TOPIC_TAGS.indexOf(t) === -1;
+    };
+    const articleTags = article.tags || [];
+    const articleSeries = articleTags.filter(isSeriesTag);
+    const relatedRank = function (a) {
+      const tags = a.tags || [];
+      const sameSeries = tags.some(function (t) {
+        return isSeriesTag(t) && articleSeries.indexOf(t) !== -1;
+      }) ? 1 : 0;
+      const shared = tags.filter(function (t) {
+        return !isSeriesTag(t) && articleTags.indexOf(t) !== -1;
+      }).length;
+      const sameCategory = a.category === article.category ? 1 : 0;
+      return [sameSeries, shared, sameCategory];
+    };
     const related = DATA.ARTICLES.filter(function (a) {
-      return a.id !== article.id && a.category === article.category;
+      return a.id !== article.id;
     })
-      .concat(
-        DATA.ARTICLES.filter(function (a) {
-          return a.id !== article.id && a.category !== article.category;
-        })
-      )
-      .slice(0, 3);
+      .map(function (a, idx) { return { a: a, idx: idx, rank: relatedRank(a) }; })
+      .sort(function (x, y) {
+        for (let i = 0; i < 3; i++) {
+          if (y.rank[i] !== x.rank[i]) return y.rank[i] - x.rank[i];
+        }
+        return x.idx - y.idx;
+      })
+      .slice(0, 3)
+      .map(function (x) { return x.a; });
 
     shell.innerHTML =
       '<article>' +
       '  <nav class="breadcrumb" aria-label="Breadcrumb">' +
       '    <ol class="breadcrumb-list">' +
       '      <li><a href="index.html">Home</a></li>' +
-      '      <li><a href="category.html?cat=' + encodeURIComponent(article.category) + '">' + escapeHtml(catName) + "</a></li>" +
+      '      <li><a href="' + categoryUrl(article.category) + '">' + escapeHtml(catName) + "</a></li>" +
       '      <li aria-current="page"><span>' + escapeHtml(article.title) + "</span></li>" +
       "    </ol>" +
       "  </nav>" +
       '  <header class="article-header">' +
       '    <div class="hero-kicker">' +
-      '      <a class="cat-badge" data-cat="' + escapeHtml(article.category) + '" href="category.html?cat=' + encodeURIComponent(article.category) + '">' + escapeHtml(catName) + "</a>" +
+      '      <a class="cat-badge" data-cat="' + escapeHtml(article.category) + '" href="' + categoryUrl(article.category) + '">' + escapeHtml(catName) + "</a>" +
       '      <span class="status-pill">' + escapeHtml(article.status) + "</span>" +
       "    </div>" +
       '    <h1 class="article-headline">' + escapeHtml(article.title) + "</h1>" +

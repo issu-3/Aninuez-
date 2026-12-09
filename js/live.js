@@ -95,7 +95,7 @@
           title: article.title,
           category: article.category,
           meta: article.popularity + " pts • " + article.author,
-          href: "article.html?id=" + encodeURIComponent(article.id),
+          href: "guides/" + encodeURIComponent(article.id) + "/",
           image: article.image || "",
           gradient: article.gradient || ""
         };

@@ -2,15 +2,22 @@
   "name": "ANINUEZ",
   "short_name": "ANINUEZ",
   "description": "Evergreen editorial guides and coverage across Anime, Manga, Manhwa, Manhua, Donghua, and Webnovels.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0A0A0F",
-  "theme_color": "#E50914",
+  "theme_color": "#0A0A0F",
   "icons": [
     {
-      "src": "/images/favicon.png",
+      "src": "/https://aninuez.vercel.app/images/favicon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/https://aninuez.vercel.app/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/favicon.svg",
